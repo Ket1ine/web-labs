@@ -3,84 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Моя первая веб-страница</title>
+  <title>КлючДом — продажа недвижимости</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Моя первая веб-страница</h1>
-    <nav>
-      <ul>
-        <li><a href="#about">О странице</a></li>
-        <li><a href="#tools">Инструменты</a></li>
-        <li><a href="#commands">Команды</a></li>
-        <li><a href="#plan">План курса</a></li>
-      </ul>
-    </nav>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#">КлючДом</a>
+      <nav class="nav">
+        <a class="nav__link" href="#catalog">Объекты</a>
+        <a class="nav__link" href="#request">Заявка</a>
+        <a class="nav__link" href="#contacts">Контакты</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section id="about">
-      <h2>О странице</h2>
-      <p>
-        Эта страница — первая работа по курсу
-        «Основы веб-технологий» (лабораторная работа №1). В ней используются основные теги HTML:
-        шапка, навигация, основное содержимое, разделы, списки, ссылки,
-        изображение и подвал.
-      </p>
-      <img src="images/html-tags.svg" alt="Окно редактора с символом HTML-тега" width="320" height="200">
+    <section class="hero">
+      <img class="hero__image" src="images/hero.jpg" alt="Современный жилой дом">
+      <div class="hero__text">
+        <h1 class="hero__title">Продажа квартир и домов</h1>
+        <p class="hero__subtitle">Подберём жильё под ваш бюджет и проведём сделку под ключ</p>
+        <a class="button" href="#request">Оставить заявку</a>
+      </div>
     </section>
 
-    <section id="tools">
-      <h2>Инструменты</h2>
-      <p>Для работы установлены:</p>
-      <ul>
-        <li>Git — система контроля версий;</li>
-        <li>VS Code — редактор кода;</li>
-        <li>FileZilla — FTP-клиент для выгрузки сайта на сервер;</li>
-        <li>PuTTY — SSH-клиент;</li>
-        <li>OpenVPN — доступ к сети университета.</li>
-      </ul>
+    <section class="section container" id="catalog">
+      <h2 class="section__title">Объекты</h2>
+      <div class="catalog">
+        <article class="card">
+          <div class="card__photo">
+            <img src="images/flat.jpg" alt="Светлая гостиная в квартире">
+            <span class="card__badge">Новинка</span>
+          </div>
+          <h3 class="card__title">Квартира, 2 комнаты</h3>
+          <p class="card__info">58 м² · 7 этаж</p>
+          <p class="card__price">12 500 000 ₽</p>
+        </article>
+        <article class="card">
+          <div class="card__photo">
+            <img src="images/house.jpg" alt="Дом с бассейном">
+            <span class="card__badge">Скидка</span>
+          </div>
+          <h3 class="card__title">Дом с участком</h3>
+          <p class="card__info">180 м² · 10 соток</p>
+          <p class="card__price">34 000 000 ₽</p>
+        </article>
+        <article class="card">
+          <div class="card__photo">
+            <img src="images/townhouse.jpg" alt="Кирпичный таунхаус">
+            <span class="card__badge">Хит</span>
+          </div>
+          <h3 class="card__title">Таунхаус</h3>
+          <p class="card__info">120 м² · 2 этажа</p>
+          <p class="card__price">21 900 000 ₽</p>
+        </article>
+      </div>
     </section>
 
-    <section id="commands">
-      <h2>Команды</h2>
-      <p>Команды терминала:</p>
-      <ul>
-        <li><code>cd</code> — перейти в папку;</li>
-        <li><code>ls</code> — показать содержимое папки;</li>
-        <li><code>mkdir</code> — создать папку;</li>
-        <li><code>pwd</code> — показать текущую папку;</li>
-        <li><code>cp</code> — скопировать файл;</li>
-        <li><code>rm</code> — удалить файл.</li>
-      </ul>
-      <p>Команды Git:</p>
-      <ul>
-        <li><code>git init</code> — создать репозиторий;</li>
-        <li><code>git add</code> — добавить изменения в индекс;</li>
-        <li><code>git commit</code> — зафиксировать изменения;</li>
-        <li><code>git push</code> — отправить коммиты в удалённый репозиторий;</li>
-        <li><code>git clone</code> — скопировать удалённый репозиторий.</li>
-      </ul>
-    </section>
-
-    <section id="plan">
-      <h2>План курса</h2>
-      <ol>
-        <li>Структура HTML-документа.</li>
-        <li>Вёрстка страницы по макету.</li>
-        <li>Основы CSS.</li>
-        <li>Блочная модель и позиционирование.</li>
-        <li>Flexbox и Grid.</li>
-      </ol>
-      <p>
-        Справочник по тегам HTML:
-        <a href="https://developer.mozilla.org/ru/docs/Web/HTML/Element">MDN Web Docs</a>.
-      </p>
+    <section class="section container" id="request">
+      <h2 class="section__title">Заявка на просмотр</h2>
+      <form class="form" action="#" method="post">
+        <div class="field field--name">
+          <label class="required" for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Иван" required>
+        </div>
+        <div class="field field--phone">
+          <label class="required" for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00" required>
+        </div>
+        <div class="field field--email">
+          <label for="email">Почта</label>
+          <input type="email" id="email" name="email" placeholder="ivan@mail.ru">
+        </div>
+        <div class="field field--type">
+          <label for="type">Тип объекта</label>
+          <select id="type" name="type">
+            <option value="flat">Квартира</option>
+            <option value="house">Дом</option>
+            <option value="townhouse">Таунхаус</option>
+          </select>
+        </div>
+        <div class="field field--date">
+          <label for="date">Дата просмотра</label>
+          <input type="date" id="date" name="date">
+        </div>
+        <fieldset class="field field--pay">
+          <legend>Оплата</legend>
+          <label><input type="radio" name="pay" value="cash" checked> Наличные</label>
+          <label><input type="radio" name="pay" value="mortgage"> Ипотека</label>
+        </fieldset>
+        <div class="field field--comment">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" rows="3" placeholder="Удобное время для звонка"></textarea>
+        </div>
+        <label class="field--agree">
+          <input type="checkbox" name="agree" required> Согласен на обработку персональных данных
+        </label>
+        <button class="button field--submit" type="submit">Отправить</button>
+      </form>
     </section>
   </main>
 
-  <footer>
-    <p>Фролкин Александр, группа 251-952, 2026</p>
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+      <p>КлючДом © 2026</p>
+      <p><a class="footer__link" href="tel:+74950000000">+7 495 000-00-00</a></p>
+      <p><a class="footer__link" href="mailto:info@kluchdom.ru">info@kluchdom.ru</a></p>
+    </div>
   </footer>
 </body>
 </html>

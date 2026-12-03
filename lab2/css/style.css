@@ -1,0 +1,279 @@
+/* КлючДом — лабораторная работа №2 (раскладка на flexbox и grid) */
+
+/* Основы CSS: общие стили */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1f2a37;
+  background-color: #f5f6f8;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Кнопка */
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #e07a3f;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Псевдокласс: кнопка темнеет при наведении */
+.button:hover {
+  background-color: #c4632c;
+}
+
+/* Шапка — позиционирование: sticky прилипает к верху при прокрутке */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* FLEX: логотип слева, меню справа, по центру по высоте */
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f3a5f;
+}
+
+/* FLEX: пункты меню в ряд с одинаковым отступом */
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav__link {
+  font-weight: 600;
+}
+
+/* Первый экран: текст поверх картинки */
+.hero {
+  position: relative;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+}
+
+.hero__text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  max-width: 560px;
+  padding: 32px;
+  text-align: center;
+  background-color: rgba(31, 58, 95, 0.85);
+  border-radius: 16px;
+  transform: translate(-50%, -50%);
+}
+
+.hero__title {
+  font-size: 36px;
+  color: #ffffff;
+}
+
+.hero__subtitle {
+  margin: 12px 0 24px;
+  color: #dbe4f0;
+}
+
+/* Разделы */
+.section {
+  padding-top: 60px;
+  padding-bottom: 20px;
+}
+
+.section__title {
+  margin-bottom: 24px;
+  font-size: 28px;
+  color: #1f3a5f;
+}
+
+/* GRID: три одинаковые колонки карточек */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  overflow: hidden;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card__photo {
+  position: relative;
+}
+
+.card__photo img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Плашка в углу фото: absolute внутри relative-родителя */
+.card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #e07a3f;
+  border-radius: 6px;
+}
+
+.card__title {
+  padding: 16px 16px 0;
+  font-size: 18px;
+}
+
+.card__info {
+  padding: 4px 16px 0;
+  color: #6b7280;
+}
+
+.card__price {
+  padding: 8px 16px 16px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f3a5f;
+}
+
+/* Форма. GRID: две колонки, у каждого поля своя именованная область */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "name    phone"
+    "email   type"
+    "date    pay"
+    "comment comment"
+    "agree   agree"
+    "submit  .";
+  gap: 16px 24px;
+  max-width: 760px;
+  padding: 32px;
+  background-color: #ffffff;
+  border-radius: 12px;
+}
+
+/* Назначение grid-элементов: какое поле в какую область */
+.field--name    { grid-area: name; }
+.field--phone   { grid-area: phone; }
+.field--email   { grid-area: email; }
+.field--type    { grid-area: type; }
+.field--date    { grid-area: date; }
+.field--pay     { grid-area: pay; }
+.field--comment { grid-area: comment; }
+.field--agree   { grid-area: agree; }
+.field--submit  { grid-area: submit; justify-self: start; }
+
+.field {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.field label,
+.field legend {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* Псевдоэлемент: звёздочка у обязательных полей */
+.required::after {
+  content: " *";
+  color: #e07a3f;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #cfd6df;
+  border-radius: 8px;
+}
+
+.field--pay label {
+  display: inline-block;
+  margin-right: 20px;
+  font-weight: 400;
+}
+
+.field--pay input {
+  width: auto;
+}
+
+/* FLEX: галочка и текст в одну линию */
+.field--agree {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Подвал */
+.footer {
+  margin-top: 60px;
+  padding: 24px 0;
+  color: #dbe4f0;
+  background-color: #1f3a5f;
+}
+
+/* FLEX: три блока подвала по краям и по центру */
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer__link {
+  color: #ffffff;
+}
