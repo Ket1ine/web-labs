@@ -185,6 +185,13 @@ a {
   color: #1f3a5f;
 }
 
+/* Псевдоэлемент: слово «Цена:» добавляется перед ценой из CSS */
+.card__price::before {
+  content: "Цена: ";
+  font-weight: 400;
+  color: #6b7280;
+}
+
 /* Форма */
 .form {
   max-width: 640px;
@@ -204,12 +211,6 @@ a {
   display: block;
   margin-bottom: 6px;
   font-weight: 600;
-}
-
-/* Псевдоэлемент: звёздочка у обязательных полей */
-.required::after {
-  content: " *";
-  color: #e07a3f;
 }
 
 .field input,

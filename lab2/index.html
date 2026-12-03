@@ -66,12 +66,12 @@
       <h2 class="section__title">Заявка на просмотр</h2>
       <form class="form" action="#" method="post">
         <div class="field field--name">
-          <label class="required" for="name">Имя</label>
-          <input type="text" id="name" name="name" placeholder="Иван" required>
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Иван">
         </div>
         <div class="field field--phone">
-          <label class="required" for="phone">Телефон</label>
-          <input type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00" required>
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00">
         </div>
         <div class="field field--email">
           <label for="email">Почта</label>
@@ -99,7 +99,7 @@
           <textarea id="comment" name="comment" rows="3" placeholder="Удобное время для звонка"></textarea>
         </div>
         <label class="field--agree">
-          <input type="checkbox" name="agree" required> Согласен на обработку персональных данных
+          <input type="checkbox" name="agree"> Согласен на обработку персональных данных
         </label>
         <button class="button field--submit" type="submit">Отправить</button>
       </form>
