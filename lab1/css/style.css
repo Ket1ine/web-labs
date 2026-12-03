@@ -22,7 +22,7 @@ p {
 }
 
 a {
-  color: inherit;
+  color: #1f2a37;
   text-decoration: none;
 }
 
@@ -36,7 +36,8 @@ a {
 .button {
   display: inline-block;
   padding: 12px 28px;
-  font: inherit;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 16px;
   font-weight: 600;
   color: #ffffff;
   background-color: #e07a3f;
@@ -95,17 +96,17 @@ a {
   object-fit: cover;
 }
 
+/* по центру: левый край на середине, потом сдвиг назад на половину ширины (560 / 2) */
 .hero__text {
   position: absolute;
-  top: 50%;
+  top: 130px;
   left: 50%;
-  width: 90%;
-  max-width: 560px;
+  width: 560px;
+  margin-left: -280px;
   padding: 32px;
   text-align: center;
   background-color: rgba(31, 58, 95, 0.85);
   border-radius: 16px;
-  transform: translate(-50%, -50%);
 }
 
 .hero__title {
@@ -216,7 +217,8 @@ a {
 .field textarea {
   width: 100%;
   padding: 10px 12px;
-  font: inherit;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 16px;
   border: 1px solid #cfd6df;
   border-radius: 8px;
 }
